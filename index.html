@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asagiri Comics Studio - Em Breve</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>Asagiri Comics Studio</h1>
+        <nav>
+            <ul>
+                <li><a href="#hero"><i class="fas fa-home"></i> Início</a></li>
+                <li><a href="#about"><i class="fas fa-info-circle"></i> Conheça a Asagiri</a></li>
+                <li><a href="https://www.patreon.com" target="_blank"><i class="fas fa-heart"></i> Apoie o Site</a></li>
+                <li><a href="envio.html"><i class="fas fa-paper-plane"></i> Envie sua Obra</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <div class="text-content">
+                    <h2>Contagem Regressiva Iniciada</h2>
+                    <p>Falta pouco! Em 01/04/2026 abrimos as portas da Asagiri Comics Studio para quem ama quadrinhos autorais e narrativas originais. Mais emoção, mais arte e mais encontros com protagonistas inesquecíveis — você vai querer estar aqui desde o primeiro capítulo.</p>
+                </div>
+                <div id="countdown" class="countdown"></div>
+            </div>
+        </section>
+    </main>
+    <section id="about" class="about">
+        <h2>Conheça a Asagiri</h2>
+        <p>A Asagiri Comics Studio é uma editora independente dedicada a quadrinhos autorais e narrativas originais. Nossa missão é dar voz a artistas e escritores talentosos, criando histórias que emocionam e inspiram. Junte-se a nós nessa jornada criativa!</p>
+    </section>
+    <section class="submission">
+        <h2>Envie sua obra</h2>
+        <p>Você é um artista ou escritor de quadrinhos? Estamos ansiosos para receber suas criações originais. Prepare sua obra e envie para nós assim que o site for lançado!</p>
+        <a href="envio.html" class="btn-submit">Enviar Obra</a>
+    </section>
+    <footer>
+        <p>&copy; 2026 Asagiri Comics Studio. Todos os direitos reservados.</p>
+    </footer>
+    <script>
+        // Data do lançamento: 01/04/2026
+        const launchDate = new Date('2026-04-01T00:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = launchDate - now;
+
+            if (distance > 0) {
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById('countdown').innerHTML = `
+                    <div class="countdown-item">
+                        <span class="number">${days}</span>
+                        <span class="label">Dias</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="number">${hours}</span>
+                        <span class="label">Horas</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="number">${minutes}</span>
+                        <span class="label">Min</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="number">${seconds}</span>
+                        <span class="label">Seg</span>
+                    </div>
+                `;
+            } else {
+                document.getElementById('countdown').innerHTML = '<p>O site foi lançado!</p>';
+            }
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
